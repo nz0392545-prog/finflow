@@ -1,0 +1,9 @@
+PASS dashboard, mobile width
+PASS employee, hotel threshold
+PASS manager, reservation
+PASS finance, journal timeline
+PASS reconciliation and balances
+PASS CSV filtered by invoice
+PASS budget edit
+PASS previous period close
+PASS no browser errors

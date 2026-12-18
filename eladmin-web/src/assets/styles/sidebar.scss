@@ -1,0 +1,538 @@
+#app {
+
+  .main-container {
+    min-height: 100%;
+    transition: margin-left .28s;
+    margin-left: $sideBarWidth;
+    position: relative;
+  }
+
+  .sidebar-container {
+    transition: width 0.28s, background-color 0.25s;
+    width: $sideBarWidth !important;
+    background-color: $menuBg;
+    height: 100%;
+    position: fixed;
+    font-size: 0;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1001;
+    overflow: hidden;
+    box-shadow: 2px 0 8px rgba(15, 23, 42, 0.08);
+
+    // reset element-ui css
+    .horizontal-collapse-transition {
+      transition: 0s width ease-in-out, 0s padding-left ease-in-out, 0s padding-right ease-in-out;
+    }
+
+    .scrollbar-wrapper {
+      overflow-x: hidden !important;
+    }
+
+    .el-scrollbar__bar.is-vertical {
+      right: 0;
+    }
+
+    .el-scrollbar {
+      height: 100%;
+    }
+
+    &.has-logo {
+      .el-scrollbar {
+        height: calc(100% - 50px);
+      }
+    }
+
+    .is-horizontal {
+      display: none;
+    }
+
+    .el-menu a {
+      display: block;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .svg-icon {
+      display: block;
+      width: 16px;
+      height: 16px;
+      margin-right: 12px;
+      font-size: 16px;
+      vertical-align: 0;
+      flex-shrink: 0;
+      transition: color 0.18s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .el-menu {
+      --el-menu-base-level-padding: 16px;
+      border: none;
+      width: 100% !important;
+
+      &:not(.el-menu--inline) {
+        min-height: 100%;
+        padding: 8px 0;
+      }
+    }
+
+    // 子菜单展开/收起复刻 Vue 2 的 0.3s ease-in-out，仅过渡 max-height 避免与 padding 联动跳动
+    .el-collapse-transition-enter-active,
+    .el-collapse-transition-leave-active {
+      transition: max-height 0.3s ease-in-out !important;
+    }
+
+    // ELADMIN 专属：圆角微磨砂渐变胶囊 + 左侧短光条 + 主题色图标配纯白字
+    .el-menu-item,
+    .el-sub-menu__title {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 42px;
+      line-height: 42px;
+      margin: 3px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      background-color: transparent !important;
+      transition: background-color 0.18s cubic-bezier(0.25, 0.8, 0.25, 1), color 0.18s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+      > span {
+        line-height: 1.5;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .el-sub-menu__icon-arrow {
+        right: 14px;
+        margin-top: -6px;
+        color: #7c8aa5;
+        transition: transform 0.25s ease, color 0.2s ease;
+      }
+    }
+
+    // menu hover (dark default)
+    .submenu-title-noDropdown,
+    .el-sub-menu__title {
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.06) !important;
+        color: #f8fafc !important;
+      }
+    }
+
+    .el-menu-item {
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        width: 3px;
+        height: 18px;
+        border-radius: 0 3px 3px 0;
+        background-color: var(--theme-color, #1677ff);
+        transform: translateY(-50%) scaleY(0);
+        opacity: 0;
+        transition: transform 0.18s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.18s ease;
+      }
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.06) !important;
+        color: #f8fafc !important;
+      }
+
+      &.is-active,
+      &.is-active:hover {
+        background-color: rgba(255, 255, 255, 0.09) !important;
+        color: #ffffff !important;
+
+        &::before {
+          transform: translateY(-50%) scaleY(1);
+          opacity: 1;
+        }
+
+        .svg-icon {
+          color: var(--theme-color-dark-text, #60a5fa) !important;
+        }
+      }
+    }
+
+    .is-active > .el-sub-menu__title {
+      color: #ffffff !important;
+      font-weight: 500;
+
+      .svg-icon {
+        color: var(--theme-color-dark-text, #58a6ff);
+      }
+
+      .el-sub-menu__icon-arrow {
+        color: #cbd5e1;
+      }
+    }
+
+    & .nest-menu .el-sub-menu > .el-sub-menu__title,
+    & .el-sub-menu .el-menu-item {
+      min-width: 0 !important;
+      padding-left: 34px !important;
+      padding-right: 12px !important;
+      background-color: transparent !important;
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.06) !important;
+        color: #f8fafc !important;
+      }
+
+      &.is-active,
+      &.is-active:hover {
+        background-color: rgba(255, 255, 255, 0.09) !important;
+        color: #ffffff !important;
+
+        .svg-icon {
+          color: var(--theme-color-dark-text, #60a5fa) !important;
+        }
+      }
+    }
+
+    // 三级及以上菜单收敛缩进，避免文字截断
+    & .el-sub-menu .el-menu .el-sub-menu .el-menu-item,
+    & .el-sub-menu .el-menu .el-sub-menu .el-sub-menu__title {
+      padding-left: 46px !important;
+      padding-right: 12px !important;
+    }
+
+    .el-sub-menu .el-menu {
+      background-color: $subMenuBg !important;
+      height: auto;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    // 浅色侧边栏主题
+    &.theme-light {
+      background-color: $lightMenuBg;
+      border-right: 1px solid #ebeef5;
+      box-shadow: none;
+
+      .submenu-title-noDropdown,
+      .el-sub-menu__title {
+        &:hover {
+          background-color: $lightMenuHover !important;
+          color: #111827 !important;
+        }
+      }
+
+      .el-menu-item {
+        &:hover {
+          background-color: $lightMenuHover !important;
+          color: #111827 !important;
+        }
+
+        &.is-active,
+        &.is-active:hover {
+          background-color: var(--theme-color-light, $lightMenuActiveBg) !important;
+          color: var(--theme-color, $lightMenuActiveText) !important;
+
+          .svg-icon {
+            color: var(--theme-color, $lightMenuActiveText);
+          }
+        }
+      }
+
+      .is-active > .el-sub-menu__title {
+        color: #111827 !important;
+
+        .svg-icon {
+          color: var(--theme-color, $lightMenuActiveText);
+        }
+      }
+
+      .el-sub-menu .el-menu {
+        background-color: #fafbfc !important;
+      }
+
+      & .nest-menu .el-sub-menu > .el-sub-menu__title,
+      & .el-sub-menu .el-menu-item {
+        &:hover {
+          background-color: $lightMenuHover !important;
+          color: #111827 !important;
+        }
+
+        &.is-active,
+        &.is-active:hover {
+          background-color: var(--theme-color-light, $lightMenuActiveBg) !important;
+          color: var(--theme-color, $lightMenuActiveText) !important;
+
+          .svg-icon {
+            color: var(--theme-color, $lightMenuActiveText);
+          }
+        }
+      }
+    }
+  }
+
+  .hideSidebar {
+    .sidebar-container {
+      width: 56px !important;
+
+      .el-menu--collapse {
+        width: 56px !important;
+      }
+
+      .el-menu-item,
+      .el-sub-menu__title {
+        margin: 4px 8px;
+        border-radius: 8px;
+      }
+    }
+
+    .main-container {
+      margin-left: 56px;
+    }
+
+    .submenu-title-noDropdown {
+      padding: 0 !important;
+      position: relative;
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+
+      .el-tooltip,
+      .el-menu-tooltip__trigger,
+      .el-tooltip__trigger {
+        padding: 0 !important;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        position: static !important;
+
+        .svg-icon {
+          margin: 0 !important;
+        }
+      }
+
+      .svg-icon {
+        margin: 0 !important;
+      }
+    }
+
+    .el-sub-menu {
+      overflow: hidden;
+
+      & > .el-sub-menu__title {
+        padding: 0 !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .svg-icon {
+          margin: 0;
+        }
+
+        .el-sub-menu__icon-arrow {
+          display: none;
+        }
+      }
+    }
+
+    .el-menu--collapse {
+      .el-sub-menu {
+        & > .el-sub-menu__title {
+          & > span {
+            height: 0;
+            width: 0;
+            overflow: hidden;
+            visibility: hidden;
+            display: inline-block;
+          }
+        }
+      }
+    }
+  }
+
+  .el-menu--collapse .el-menu .el-sub-menu {
+    min-width: $sideBarWidth !important;
+  }
+
+  // mobile responsive
+  .mobile {
+    .main-container {
+      margin-left: 0;
+    }
+
+    .sidebar-container {
+      transition: transform .28s;
+      width: $sideBarWidth !important;
+    }
+
+    &.hideSidebar {
+      .sidebar-container {
+        pointer-events: none;
+        transition-duration: 0.3s;
+        transform: translate3d(-$sideBarWidth, 0, 0);
+      }
+    }
+  }
+
+  .withoutAnimation {
+
+    .main-container,
+    .sidebar-container {
+      transition: none;
+    }
+  }
+}
+
+// when menu collapsed (floating popup submenu only, never match main sidebar .el-menu--vertical)
+.el-menu--popup-container {
+  .el-menu--popup {
+    min-width: 176px;
+    max-height: 100vh;
+    overflow-y: auto;
+    border-radius: 8px;
+    padding: 6px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18);
+
+    .svg-icon {
+      display: block;
+      width: 15px;
+      height: 15px;
+      margin-right: 10px;
+      vertical-align: 0;
+      flex-shrink: 0;
+    }
+
+    .nest-menu .el-sub-menu > .el-sub-menu__title,
+    .el-menu-item {
+      display: flex;
+      align-items: center;
+      height: 38px;
+      line-height: 38px;
+      margin: 2px 0;
+      border-radius: 6px;
+      padding: 0 14px !important;
+      font-size: 14px;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    &::-webkit-scrollbar-track-piece {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 20px;
+    }
+  }
+}
+
+// 深色侧栏折叠浮层
+.el-popper.sidebar-popper-theme-dark {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+
+  .el-menu--popup {
+    background-color: $menuBg !important;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .nest-menu .el-sub-menu > .el-sub-menu__title,
+  .el-menu-item {
+    position: relative;
+    background-color: transparent !important;
+    color: $menuText !important;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 3px;
+      height: 18px;
+      border-radius: 0 3px 3px 0;
+      background-color: var(--theme-color, #1677ff);
+      transform: translateY(-50%) scaleY(0);
+      opacity: 0;
+      transition: transform 0.18s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.18s ease;
+    }
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.08) !important;
+      color: #ffffff !important;
+    }
+
+    &.is-active,
+    &.is-active:hover {
+      background-color: rgba(255, 255, 255, 0.09) !important;
+      color: #ffffff !important;
+
+      &::before {
+        transform: translateY(-50%) scaleY(1);
+        opacity: 1;
+      }
+
+      .svg-icon {
+        color: var(--theme-color-dark-text, #60a5fa) !important;
+      }
+    }
+  }
+}
+
+// 浅色侧栏折叠浮层
+.el-popper.sidebar-popper-theme-light {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+
+  .el-menu--popup {
+    background-color: #ffffff !important;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  }
+
+  .nest-menu .el-sub-menu > .el-sub-menu__title,
+  .el-menu-item {
+    position: relative;
+    background-color: transparent !important;
+    color: $lightMenuText !important;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 3px;
+      height: 18px;
+      border-radius: 0 3px 3px 0;
+      background-color: var(--theme-color, #1677ff);
+      transform: translateY(-50%) scaleY(0);
+      opacity: 0;
+      transition: transform 0.18s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.18s ease;
+    }
+
+    &:hover {
+      background-color: $lightMenuHover !important;
+      color: #111827 !important;
+    }
+
+    &.is-active,
+    &.is-active:hover {
+      background-color: var(--theme-color-light, $lightMenuActiveBg) !important;
+      color: var(--theme-color, $lightMenuActiveText) !important;
+
+      &::before {
+        transform: translateY(-50%) scaleY(1);
+        opacity: 1;
+      }
+
+      .svg-icon {
+        color: var(--theme-color, $lightMenuActiveText);
+      }
+    }
+  }
+}

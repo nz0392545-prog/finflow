@@ -1,0 +1,29 @@
+/**
+ * 现代中后台主题配色与圆角规范（Element Plus CSS 变量覆写）
+ */
+:root {
+  --el-color-primary: #1677ff;
+  --el-color-success: #18a058;
+  --el-color-warning: #f0a020;
+  --el-color-danger: #f53f3f;
+  --el-color-info: #64748b;
+
+  --el-text-color-primary: #1f2937;
+  --el-text-color-regular: #374151;
+  --el-text-color-secondary: #6b7280;
+  --el-text-color-placeholder: #9ca3af;
+
+  --el-border-color: #dcdfe6;
+  --el-border-color-light: #e5e7eb;
+  --el-border-color-lighter: #ebeef5;
+  --el-border-color-extra-light: #f3f4f6;
+
+  --el-bg-color: #ffffff;
+  --el-bg-color-overlay: #ffffff;
+  --el-popover-bg-color: #ffffff;
+
+  --el-component-size-small: 32px;
+
+  --el-border-radius-base: 6px;
+  --el-border-radius-small: 4px;
+}

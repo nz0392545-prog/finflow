@@ -1,0 +1,48 @@
+// global transition css (Vue 3)
+
+/* fade */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.28s;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* fade-transform（保持 Vue 2 的 ease ±30px 过渡质感，适度收紧为 0.42s 提升切页轻快感） */
+.fade-transform-leave-active,
+.fade-transform-enter-active {
+  transition: opacity .42s ease, transform .42s ease;
+}
+
+.fade-transform-enter-from {
+  opacity: 0;
+  transform: translate3d(-30px, 0, 0);
+}
+
+.fade-transform-leave-to {
+  opacity: 0;
+  transform: translate3d(30px, 0, 0);
+}
+
+/* breadcrumb transition */
+.breadcrumb-enter-active,
+.breadcrumb-leave-active {
+  transition: all .42s;
+}
+
+.breadcrumb-enter-from,
+.breadcrumb-leave-to {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+.breadcrumb-move {
+  transition: all .42s;
+}
+
+.breadcrumb-leave-active {
+  position: absolute;
+}

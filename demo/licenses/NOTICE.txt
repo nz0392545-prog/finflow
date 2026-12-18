@@ -1,0 +1,8 @@
+FinFlow is an educational extension of ELADMIN. ELADMIN copyright Zheng Jie and contributors.
+ELADMIN and FinFlow source code are provided under the Apache License 2.0. See LICENSE.
+The local demo includes the following components.
+Spring Framework 5.3.39 (Core, JCL, Beans, JDBC, TX) — Apache-2.0. https://github.com/spring-projects/spring-framework/tree/v5.3.39
+Fastjson2 2.0.66 — Apache-2.0. https://github.com/alibaba/fastjson2
+Vue 3.5.47 — MIT. See Vue-MIT.txt. https://github.com/vuejs/core
+H2 Database 2.2.224 — MPL 2.0. See H2-MPL-2.0.txt.
+Unmodified H2 sources: https://repo.maven.apache.org/maven2/com/h2database/h2/2.2.224/h2-2.2.224-sources.jar
