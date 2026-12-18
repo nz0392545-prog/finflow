@@ -1,0 +1,25 @@
+# FinFlow additions for local builds and developer credentials
+### IDEA ###
+.idea/*
+/eladmin/.idea/
+*.iml
+*/target/*
+/eladmin/**/target/
+*/*.iml
+/.gradle/
+/application.pid
+/eladmin/application.pid
+/demo/target/
+/demo/dist/
+.env
+.env.local
+.env.*.local
+*.log
+*.p12
+*.pem
+*.key
+*.pfx
+*.sqlite*
+**/node_modules/
+**/__pycache__/
+.DS_Store
